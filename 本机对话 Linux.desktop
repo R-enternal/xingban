@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=本机对话启动器
+Comment=启动本机对话服务并打开网页
+Exec=python3 -E -B -c "import sys; from pathlib import Path; from urllib.parse import unquote, urlsplit; source=sys.argv[1]; path=Path(unquote(urlsplit(source).path) if source.startswith('file:') else source).resolve(); sys.path.insert(0, str(path.parent)); from launcher.desktop import main; main()" %k
+Terminal=false
+Categories=Education;

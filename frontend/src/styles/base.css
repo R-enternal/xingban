@@ -1,0 +1,435 @@
+/* ---------- 设计令牌 ---------- */
+/* 概念：星伴是一颗陪着你的小星星。儿童模式是白天，青少年模式是夜晚。
+   :root 就是白天；html[data-age-mode="teen"] 覆盖成夜晚。所有组件只引用变量，不写死颜色。 */
+:root {
+  color-scheme: light;
+
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+
+  /* 字号：儿童正文 18px，青少年 17px */
+  --fs-body: 18px;
+  --fs-bubble: 18px;
+  --fs-small: 15px;
+  --fs-tiny: 13px;
+  /* 可点控件的最小边长（触控目标） */
+  --control: 48px;
+
+  --bg: #e6f3ff;
+  --canvas: rgba(255, 255, 255, 0.74);
+  --glass: rgba(255, 255, 255, 0.58);
+  --surface: #ffffff;
+  --surface-2: #eef4fd;
+  --surface-3: #dfe8f7;
+  --border: rgba(28, 37, 80, 0.1);
+  --border-strong: rgba(28, 37, 80, 0.2);
+  --text: #1c2550;
+  --text-2: #47517c;
+  --text-3: #5b658d;
+
+  --accent: #ffb01f;
+  --accent-2: #ff8a00;
+  --accent-hover: #ffa414;
+  --accent-ink: #3a2200;
+  --accent-soft: #fff0c7;
+  --accent-soft-ink: #6b3f00;
+  --accent-border: #ffd98a;
+  --accent-glow: rgba(255, 160, 30, 0.32);
+  --accent-edge: #e0700a;
+  --user-bubble: linear-gradient(135deg, #ffd35a, #ffae2e);
+  --user-ink: #3a2200;
+
+  --info: #1f7fd6;  --info-soft: #e3f1ff;
+  --info-ink: #0f5289;
+  --info-border: #bfe0ff;
+  --danger: #d93036;
+  --danger-hover: #c0262c;
+  --danger-soft: #ffefee;
+  --danger-ink: #a91f24;
+  --danger-border: #ffc9c5;
+
+  /* 四种场景色：讲故事 / 学知识 / 聊心情 / 玩一玩 */
+  --coral: #e4502a;
+  --coral-soft: #ffe7df;
+  --coral-ink: #a3300f;
+  --sky: #1f7fd6;
+  --sky-soft: #dff0ff;
+  --sky-ink: #0f5289;
+  --lilac: #6a48e0;
+  --lilac-soft: #ece6ff;
+  --lilac-ink: #4b2cb8;
+  --mint: #0c9a73;
+  --mint-soft: #dcf7ec;
+  --mint-ink: #0a7a5c;
+  --on-tone: #ffffff;
+
+  --drawer-bg: rgba(255, 255, 255, 0.9);
+  --scrim: rgba(20, 30, 70, 0.42);
+  --focus: #1c2550;
+  --buddy-halo: 0.75;
+  --spark: #fff8dc;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-sm: 0 1px 2px rgba(30, 50, 110, 0.06), 0 4px 12px rgba(30, 50, 110, 0.07);
+  --shadow-md: 0 2px 6px rgba(30, 50, 110, 0.06), 0 14px 34px rgba(30, 50, 110, 0.13);
+  --shadow-lg: 0 6px 20px rgba(30, 50, 110, 0.1), 0 30px 70px rgba(30, 50, 110, 0.24);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* 主按钮的手感：白天是有厚度的实体按键（底部有一圈“厚度”，按下会陷下去），夜晚是发亮的胶囊 */
+  --btn-radius: 18px;
+  --btn-shadow: 0 5px 0 var(--accent-edge), 0 14px 28px var(--accent-glow);
+  --btn-shadow-hover: 0 6px 0 var(--accent-edge), 0 18px 34px var(--accent-glow);
+  --btn-shadow-active: 0 1px 0 var(--accent-edge), 0 6px 14px var(--accent-glow);
+  --btn-press: 4px;
+}
+
+html[data-age-mode="teen"] {
+  color-scheme: dark;
+
+  --fs-body: 17px;
+  --fs-bubble: 16.5px;
+  --fs-small: 14.5px;
+  --control: 44px;
+
+  --bg: #0f1333;
+  --canvas: rgba(20, 24, 64, 0.74);
+  --glass: rgba(14, 17, 48, 0.58);
+  --surface: #1c2056;
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --surface-3: rgba(255, 255, 255, 0.13);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f4f2ff;
+  --text-2: #bdb9de;
+  --text-3: #aeaad9;
+
+  --accent: #c9b6ff;
+  --accent-2: #e3b8ff;
+  --accent-hover: #d6c6ff;
+  --accent-ink: #1a0e45;
+  --accent-soft: rgba(201, 182, 255, 0.16);
+  --accent-soft-ink: #d9ccff;
+  --accent-border: rgba(201, 182, 255, 0.36);
+  --accent-glow: rgba(140, 100, 255, 0.42);
+  --user-bubble: linear-gradient(135deg, #6c4df6, #8455f0);
+  --user-ink: #ffffff;
+
+  --info: #5fb3ff;
+  --info-soft: rgba(95, 179, 255, 0.14);
+  --info-ink: #a5d4ff;
+  --info-border: rgba(95, 179, 255, 0.32);
+  --danger-soft: rgba(255, 107, 107, 0.14);
+  --danger-ink: #ffb4ac;
+  --danger-border: rgba(255, 107, 107, 0.32);
+
+  --coral: #ff8a6b;
+  --coral-soft: rgba(255, 138, 107, 0.16);
+  --coral-ink: #ffb4a0;
+  --sky: #5fb3ff;
+  --sky-soft: rgba(95, 179, 255, 0.16);
+  --sky-ink: #a5d4ff;
+  --lilac: #b49cff;
+  --lilac-soft: rgba(180, 156, 255, 0.16);
+  --lilac-ink: #d2c4ff;
+  --mint: #4de3b5;
+  --mint-soft: rgba(77, 227, 181, 0.16);
+  --mint-ink: #9bf2d8;
+  --on-tone: #141a44;
+
+  --drawer-bg: rgba(20, 24, 64, 0.92);
+  --scrim: rgba(5, 7, 24, 0.62);
+  --focus: #e3b8ff;
+  --buddy-halo: 1;
+  --spark: #e9deff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.25), 0 14px 34px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.3), 0 30px 70px rgba(0, 0, 0, 0.5);
+
+  --btn-radius: 999px;
+  --btn-shadow: 0 10px 30px var(--accent-glow);
+  --btn-shadow-hover: 0 14px 36px var(--accent-glow);
+  --btn-shadow-active: 0 4px 14px var(--accent-glow);
+  --btn-press: 1px;
+}
+
+/* ---------- 重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition:
+    color 0.4s var(--ease),
+    background-color 0.4s var(--ease);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 滚动条统一成细条，避免原生粗滚动条破坏观感 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control);
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: var(--btn-radius);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    transform 0.12s var(--ease),
+    box-shadow 0.15s var(--ease),
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease),
+    opacity 0.15s var(--ease);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+  box-shadow: var(--btn-shadow);
+  /* 底部那圈“厚度”是画在盒子外面的，占回同样的间距，免得压住下面的内容 */
+  margin-bottom: calc(var(--btn-press) + 1px);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: var(--btn-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(var(--btn-press));
+  box-shadow: var(--btn-shadow-active);
+}
+
+.btn-outline {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--text-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+}
+
+.btn-lg {
+  min-height: calc(var(--control) + 12px);
+  padding: 0 32px;
+  font-size: var(--fs-body);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease),
+    opacity 0.15s var(--ease);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.icon-btn:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- 通知条 ---------- */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  animation: rise 0.3s var(--ease) both;
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.notice.error {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+.notice.info {
+  background: var(--info-soft);
+  border-color: var(--info-border);
+  color: var(--info-ink);
+}
+
+.notice.warn {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-soft-ink);
+}
+
+/* ---------- 动画 ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
